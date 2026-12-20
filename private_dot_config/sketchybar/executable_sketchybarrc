@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+source "$CONFIG_DIR/colors.sh"
+
+# Ensure Homebrew binaries (sketchybar, jq, omniwmctl) are in PATH
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+##### Bar Appearance (transparent host for isolated floating pills) #####
+sketchybar --bar \
+  position=top \
+  height=36 \
+  color="$BAR_COLOR" \
+  border_color="$BAR_BORDER_COLOR" \
+  border_width=0 \
+  corner_radius=0 \
+  margin=10 \
+  y_offset=6 \
+  blur_radius=0 \
+  padding_left=0 \
+  padding_right=0 \
+  sticky=on \
+  topmost=window
+
+##### Item Defaults (larger font + floating pill styling) #####
+FONT_FAMILY="JetBrainsMono Nerd Font"
+
+default=(
+  padding_left=4
+  padding_right=4
+  icon.font="$FONT_FAMILY:Bold:14.0"
+  label.font="$FONT_FAMILY:Medium:14.0"
+  icon.color="$TEXT_ACTIVE"
+  label.color="$TEXT_ACTIVE"
+  icon.padding_left=10
+  icon.padding_right=6
+  label.padding_left=10
+  label.padding_right=10
+  background.drawing=on
+  background.color="$PILL_BG"
+  background.border_color="$PILL_BORDER"
+  background.border_width=1
+  background.corner_radius=10
+  background.height=30
+)
+sketchybar --default "${default[@]}"
+
+##### Custom Events #####
+sketchybar --add event omniwm_update
+sketchybar --add event kitty_tab_change
+
+##### Left: OmniWM Workspaces (1..10 as isolated pills) #####
+for sid in 1 2 3 4 5 6 7 8 9 10; do
+  sketchybar --add item "omniwm.ws.$sid" left \
+    --set "omniwm.ws.$sid" \
+      drawing=off \
+      icon="$sid" \
+      icon.font="$FONT_FAMILY:Bold:14.0" \
+      icon.padding_left=11 \
+      icon.padding_right=11 \
+      label.drawing=off \
+      background.color="$WS_INACTIVE_BG" \
+      background.border_color="$WS_INACTIVE_BORDER" \
+      icon.color="$WS_INACTIVE_TEXT" \
+      padding_left=3 \
+      padding_right=3 \
+      click_script="/opt/homebrew/bin/omniwmctl command switch-workspace $sid"
+done
+
+# Controller item that updates all workspace boxes + layout on OmniWM events
+sketchybar --add item omniwm.controller left \
+  --set omniwm.controller \
+    drawing=off \
+    updates=on \
+    update_freq=0 \
+    script="$PLUGIN_DIR/omniwm_workspaces.sh" \
+  --subscribe omniwm.controller omniwm_update system_woke
+
+##### Left: OmniWM Layout Mode Indicator (pill) #####
+sketchybar --add item omniwm.layout left \
+  --set omniwm.layout \
+    icon.drawing=off \
+    label="[--]" \
+    label.font="$FONT_FAMILY:Bold:13.0" \
+    label.color="$TEXT_INACTIVE" \
+    click_script="/opt/homebrew/bin/omniwmctl command toggle-workspace-layout"
+
+##### Left: Focused Window Title (pill) #####
+sketchybar --add item omniwm.window left \
+  --set omniwm.window \
+    icon=">" \
+    icon.color="$TEXT_DIM" \
+    icon.padding_left=10 \
+    icon.padding_right=4 \
+    label="" \
+    label.font="$FONT_FAMILY:Medium:14.0" \
+    label.color="$TEXT_ACTIVE" \
+    label.padding_left=2 \
+    label.padding_right=10 \
+    label.max_chars=55 \
+    script="$PLUGIN_DIR/omniwm_window.sh" \
+  --subscribe omniwm.window omniwm_update front_app_switched
+
+##### Left: Active Kitty Tab Name (pill, visible when Kitty is focused) #####
+sketchybar --add item kitty.tab left \
+  --set kitty.tab \
+    drawing=off \
+    icon="tab" \
+    icon.color="$TEXT_DIM" \
+    icon.padding_left=10 \
+    icon.padding_right=4 \
+    label="" \
+    label.font="$FONT_FAMILY:Medium:14.0" \
+    label.color="$TEXT_ACTIVE" \
+    label.padding_left=2 \
+    label.padding_right=10 \
+    label.max_chars=40 \
+    script="$PLUGIN_DIR/kitty_tab.sh" \
+  --subscribe kitty.tab kitty_tab_change front_app_switched
+
+##### Right: Isolated Floating Status Pills #####
+sketchybar --add item clock right \
+  --set clock \
+    icon.drawing=off \
+    label.font="$FONT_FAMILY:Bold:14.0" \
+    update_freq=10 \
+    script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --add item battery right \
+  --set battery \
+    icon.drawing=off \
+    update_freq=60 \
+    script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery system_woke power_source_change
+
+sketchybar --add item volume right \
+  --set volume \
+    icon.drawing=off \
+    script="$PLUGIN_DIR/volume.sh" \
+    click_script="osascript -e 'set volume output muted (not (output muted of (get volume settings)))' && sketchybar --trigger volume_change" \
+  --subscribe volume volume_change
+
+sketchybar --add item wifi right \
+  --set wifi \
+    icon.drawing=off \
+    update_freq=30 \
+    script="$PLUGIN_DIR/wifi.sh" \
+  --subscribe wifi wifi_change system_woke
+
+##### Start OmniWM Event Watcher #####
+"$PLUGIN_DIR/omniwm_watch.sh" &
+
+##### Initial Update #####
+sketchybar --update
