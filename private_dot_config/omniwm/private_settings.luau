@@ -122,9 +122,9 @@ local settings: OmniWMSettings = {
         aboveWindows = false,
         color = {
             alpha = 1,
-            blue = 0.979300037944676,
-            green = 1,
-            red = 0.08458520228437894,
+            blue = 0.34,
+            green = 0.34,
+            red = 0.92,
         },
         enabled = true,
         inactiveWindowDimming = {
@@ -188,8 +188,8 @@ local settings: OmniWMSettings = {
         animationSpeed = 1,
         animationsEnabled = true,
         defaultLayoutType = "dwindle",
-        focusBorderFadeIn = false,
-        focusBorderFadeInDuration = 0.12,
+        focusBorderFadeIn = true,
+        focusBorderFadeInDuration = 0.3,
         hotkeysEnabled = true,
         hyperKeyModifiers = "Control+Option+Shift+Command",
         ipcEnabled = true,
@@ -471,19 +471,19 @@ local settings: OmniWMSettings = {
             id = "switchWorkspace.previous",
         },
         {
-            binding = "Option+H",
+            binding = "Option+J",
             id = "focus.left",
         },
         {
-            binding = "Option+J",
+            binding = "Option+C",
             id = "focus.down",
         },
         {
-            binding = "Option+K",
+            binding = "Option+V",
             id = "focus.up",
         },
         {
-            binding = "Option+L",
+            binding = "Option+P",
             id = "focus.right",
         },
         {
@@ -707,7 +707,7 @@ local settings: OmniWMSettings = {
             id = "moveColumnToLast",
         },
         {
-            binding = "Option+T",
+            binding = "Option+K",
             id = "toggleColumnTabbed",
         },
         {
@@ -827,11 +827,11 @@ local settings: OmniWMSettings = {
             id = "moveColumnToIndex.9",
         },
         {
-            binding = "Option+Period",
+            binding = "Option+E",
             id = "cycleSizeForward",
         },
         {
-            binding = "Option+Comma",
+            binding = "Option+W",
             id = "cycleSizeBackward",
         },
         {
@@ -851,23 +851,23 @@ local settings: OmniWMSettings = {
             id = "cycleWindowSecondarySpanBackward",
         },
         {
-            binding = "Option+Shift+F",
+            binding = "Option+Shift+Y",
             id = "toggleContainerFullPrimarySpan",
         },
         {
-            binding = "Control+Option+F",
+            binding = "Control+Option+Y",
             id = "expandContainerToAvailablePrimarySpan",
         },
         {
-            binding = "Control+Option+R",
+            binding = "Control+Option+O",
             id = "resetWindowSecondarySpan",
         },
         {
-            binding = "Option+Minus",
+            binding = "Option+Quote",
             id = "resizeContainerPrimarySpan.shrink",
         },
         {
-            binding = "Option+Equal",
+            binding = "Option+Right Bracket",
             id = "resizeContainerPrimarySpan.grow",
         },
         {
@@ -879,15 +879,15 @@ local settings: OmniWMSettings = {
             id = "resizeWindowPrimarySpan.grow",
         },
         {
-            binding = "Option+Shift+Minus",
+            binding = "Option+Shift+Quote",
             id = "resizeWindowSecondarySpan.shrink",
         },
         {
-            binding = "Option+Shift+Equal",
+            binding = "Option+Shift+Right Bracket",
             id = "resizeWindowSecondarySpan.grow",
         },
         {
-            binding = "Option+Shift+B",
+            binding = "Option+Shift+N",
             id = "balanceSizes",
         },
         {
@@ -1035,11 +1035,11 @@ local settings: OmniWMSettings = {
             id = "newShellAppWindow.example",
         },
         {
-            binding = "Option+Command+Z",
+            binding = "Option+Command+Slash",
             id = "undo",
         },
         {
-            binding = "Option+Shift+Command+Z",
+            binding = "Option+Shift+Command+Slash",
             id = "redo",
         },
         {
@@ -1167,7 +1167,7 @@ local settings: OmniWMSettings = {
             id = "openCommandPalette.files",
         },
         {
-            binding = "Option+Shift+R",
+            binding = "Option+Shift+O",
             id = "raiseAllFloatingWindows",
         },
         {
@@ -1223,11 +1223,11 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
+            binding = "Option+Shift+P",
             id = "toggleWorkspaceLayout",
         },
         {
-            binding = "Option+Shift+O",
+            binding = "Option+Shift+S",
             id = "toggleOverview",
         },
         {
@@ -1418,7 +1418,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
-            layoutType = "default",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1434,7 +1434,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "248AA883-2261-4D45-943C-79C0E46A232B",
-            layoutType = "default",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1442,7 +1442,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "8B8C45D6-CE9E-41D9-BD50-BE4989D5E3DE",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
