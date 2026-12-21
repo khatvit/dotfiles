@@ -11,8 +11,13 @@ fi
 
 MUTED="$(osascript -e 'output muted of (get volume settings)' 2>/dev/null)"
 
-if [ "$MUTED" = "true" ] || [ "${VOLUME:-0}" -eq 0 ] 2>/dev/null; then
-  sketchybar --set "$NAME" label="V: MUTE" label.color="$TEXT_INACTIVE"
+if ! [[ "$VOLUME" =~ ^[0-9]+$ ]]; then
+  sketchybar --set "$NAME" drawing=off
+  exit 0
+fi
+
+if [ "$MUTED" = "true" ] || [ "$VOLUME" -eq 0 ]; then
+  sketchybar --set "$NAME" drawing=on label="V: MUTE" label.color="$TEXT_INACTIVE"
 else
-  sketchybar --set "$NAME" label="V: ${VOLUME}%" label.color="$TEXT_ACTIVE"
+  sketchybar --set "$NAME" drawing=on label="V: ${VOLUME}%" label.color="$TEXT_ACTIVE"
 fi

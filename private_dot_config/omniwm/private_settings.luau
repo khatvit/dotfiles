@@ -93,6 +93,13 @@ local settings: OmniWMSettings = {
             id = "2B8B9441-CEE9-4243-B641-529E7A6A085D",
             layout = "tile",
         },
+        {
+            assignToWorkspace = "3",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "ru.keepcoder.Telegram",
+            id = "B93BAC65-424B-40B5-A326-ED936DD1E8A5",
+            layout = "float",
+        },
     },
     appTheming = {
         custom = {},
@@ -1254,7 +1261,7 @@ local settings: OmniWMSettings = {
     },
     niri = {
         allowOverscroll = false,
-        alwaysCenterSingleColumn = false,
+        alwaysCenterSingleColumn = true,
         centerFocusedColumn = "never",
         containerPrimarySpanPresets = {
             0.3333333333333333,
@@ -1403,7 +1410,7 @@ local settings: OmniWMSettings = {
     workspaces = {
         {
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1419,7 +1426,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
-            layoutType = "default",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
